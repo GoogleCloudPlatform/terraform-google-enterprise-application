@@ -18,3 +18,4 @@ uvicorn==0.54.0
 pydantic>=2.12.0,<3
 google-cloud-aiplatform==2.9.0
 google-auth==2.62.2
+opentelemetry-exporter-gcp-trace==1.15.0

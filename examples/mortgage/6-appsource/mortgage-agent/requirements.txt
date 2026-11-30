@@ -19,6 +19,7 @@ pydantic>=2.10.0
 google-cloud-aiplatform>=2.9.0,<2.10.0
 google-auth>=2.61.0
 httpx>=0.28.0
+opentelemetry-exporter-gcp-trace==1.15.0
 opentelemetry-instrumentation-google-genai
 opentelemetry-instrumentation-grpc
 opentelemetry-instrumentation-fastapi
