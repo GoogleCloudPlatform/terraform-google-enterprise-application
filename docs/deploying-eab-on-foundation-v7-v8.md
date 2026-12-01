@@ -167,8 +167,10 @@ module "eab_project" {
   environment              = var.env
   project_budget           = var.project_budget
   project_prefix           = local.project_prefix
-  universe_prefix          = local.universe_prefix
-  billing_budget_available = local.available_universe_services.billing_budget
+
+  # For Foundation v8.0.0+ only (omit or leave commented if deploying on Foundation v7.0.0):
+  # universe_prefix          = local.universe_prefix
+  # billing_budget_available = local.available_universe_services.billing_budget
 
   project_deletion_policy = var.project_deletion_policy
 
@@ -257,7 +259,7 @@ module "eab_project" {
 resource "google_project_iam_member" "ncc_hub_user" {
   for_each = local.app_infra_pipeline_service_accounts
 
-  project = local.shared_vpc_host_project_id
+  project = split("/", local.ncc_hub_uri)[1]
   role    = "roles/networkconnectivity.hubUser"
   member  = "serviceAccount:${each.value}"
 }
@@ -265,7 +267,7 @@ resource "google_project_iam_member" "ncc_hub_user" {
 resource "google_project_iam_member" "ncc_group_user" {
   for_each = local.app_infra_pipeline_service_accounts
 
-  project = local.shared_vpc_host_project_id
+  project = split("/", local.ncc_hub_uri)[1]
   role    = "roles/networkconnectivity.groupUser"
   member  = "serviceAccount:${each.value}"
 }
@@ -286,15 +288,17 @@ output "eab_project_number" {
   value       = module.eab_project.project_number
 }
 
-# For Foundation v7.0.0 parity with v8.0.0 (export NCC Hub details from networks remote state):
+# Foundation v7.0.0 only (Foundation v8.0.0+ exports these natively):
+# If using Foundation v7.0.0, ensure local.ncc_hub_uri and local.ncc_spoke_group are defined in remote.tf
+# (using data.terraform_remote_state.network_env.outputs), then export:
 output "ncc_hub_uri" {
   description = "NCC Hub URI from networks remote state."
-  value       = data.terraform_remote_state.networks_env.outputs.ncc_hub_uri
+  value       = local.ncc_hub_uri
 }
 
 output "ncc_spoke_group" {
   description = "NCC Spoke group URI."
-  value       = data.terraform_remote_state.networks_env.outputs.ncc_spoke_group
+  value       = local.ncc_spoke_group
 }
 ```
 
@@ -311,6 +315,7 @@ output "eab_project_number" {
   value       = module.env.eab_project_number
 }
 
+# Foundation v7.0.0 only (Foundation v8.0.0+ exports these natively):
 output "ncc_hub_uri" {
   description = "NCC Hub URI."
   value       = module.env.ncc_hub_uri
@@ -377,12 +382,14 @@ output "attestation_kms_key" {
 }
 ```
 
-### 1.4. Add required APIs to infra pipeline project
+### 1.4. Add Required APIs to Infrastructure Pipeline Project
 
-Add the following apis to the file `gcp-projects/modules/app_infra_pipeline_cb/main.tf` as a value of `activate_apis` variable for `app_infra_cloudbuild_project` module :
+Add the following APIs to the `app_infra_cloudbuild_project` module's `activate_apis` list:
+- **Foundation v7.0.0**: Edit `gcp-projects/business_unit_1/shared/example_infra_pipeline.tf`.
+- **Foundation v8.0.0+ (multi-VCS)**: Edit `gcp-projects/modules/app_infra_pipeline_cb/main.tf`.
 
 ```hcl
-  activate_apis = compact([
+  activate_apis = [
     "cloudbuild.googleapis.com",
     "sourcerepo.googleapis.com",
     "cloudkms.googleapis.com",
@@ -391,8 +398,7 @@ Add the following apis to the file `gcp-projects/modules/app_infra_pipeline_cb/m
     "cloudresourcemanager.googleapis.com",
     "serviceusage.googleapis.com",
     "binaryauthorization.googleapis.com",
-    var.enable_confidential_space ? "confidentialcomputing.googleapis.com" : ""
-  ])
+  ]
 ```
 
 ### 1.5. Commit and Apply `4-projects` (Shared Pipeline & Production Service Projects)
@@ -686,8 +692,8 @@ module "capital_agent" {
   # Option 2: GitHub (GITHUBv2)
   # cloudbuildv2_repository_config = {
   #   repo_type               = "GITHUBv2"
-  #   github_secret_id        = "projects/${data.terraform_remote_state.projects_env.outputs.eab_project_number}/secrets/github-pat/versions/latest"
-  #   github_app_id_secret_id = "projects/${data.terraform_remote_state.projects_env.outputs.eab_project_number}/secrets/github-app-id/versions/latest"
+  #   github_secret_id        = "projects/${data.terraform_remote_state.projects_env.outputs.eab_project_number}/secrets/github-pat"
+  #   github_app_id_secret_id = "projects/${data.terraform_remote_state.projects_env.outputs.eab_project_number}/secrets/github-app-id"
   #   repositories = {
   #     "eab-agent-capital-agent" = {
   #       repository_name = "eab-agent-capital-agent"
@@ -699,9 +705,9 @@ module "capital_agent" {
   # Option 3: GitLab (GITLABv2)
   # cloudbuildv2_repository_config = {
   #   repo_type                                   = "GITLABv2"
-  #   gitlab_read_authorizer_credential_secret_id = "projects/${data.terraform_remote_state.projects_env.outputs.eab_project_number}/secrets/gitlab-read-token/versions/latest"
-  #   gitlab_authorizer_credential_secret_id      = "projects/${data.terraform_remote_state.projects_env.outputs.eab_project_number}/secrets/gitlab-authorizer-token/versions/latest"
-  #   gitlab_webhook_secret_id                    = "projects/${data.terraform_remote_state.projects_env.outputs.eab_project_number}/secrets/gitlab-webhook/versions/latest"
+  #   gitlab_read_authorizer_credential_secret_id = "projects/${data.terraform_remote_state.projects_env.outputs.eab_project_number}/secrets/gitlab-read-token"
+  #   gitlab_authorizer_credential_secret_id      = "projects/${data.terraform_remote_state.projects_env.outputs.eab_project_number}/secrets/gitlab-authorizer-token"
+  #   gitlab_webhook_secret_id                    = "projects/${data.terraform_remote_state.projects_env.outputs.eab_project_number}/secrets/gitlab-webhook"
   #   repositories = {
   #     "eab-agent-capital-agent" = {
   #       repository_name = "eab-agent-capital-agent"
@@ -757,21 +763,26 @@ Use this approach for rapid testing, sandboxing, or developer evaluation where d
 cd terraform-google-enterprise-application/examples/agent/standalone-single-project
 ```
 
-#### B.2. Retrieve Foundation Outputs (Project ID & NCC Hub URI)
+#### B.2. Retrieve Foundation Outputs (Project ID, NCC Hub URI & Spoke Group)
 
 ```bash
 # 1. Initialize and retrieve Service Project ID
 terraform -chdir="../../../../gcp-projects/business_unit_1/production" init
 export SERVICE_PROJECT_ID=$(terraform -chdir="../../../../gcp-projects/business_unit_1/production" output -raw eab_project)
 
-# 2. Initialize and retrieve NCC Hub URI from Foundation 3-networks-hub-and-spoke
+# 2. Initialize and retrieve NCC Hub URI and Spoke Group from Foundation 3-networks
 terraform -chdir="../../../../gcp-networks/envs/production" init
 export NCC_HUB_URI=$(terraform -chdir="../../../../gcp-networks/envs/production" output -raw ncc_hub_uri 2>/dev/null || terraform -chdir="../../../../gcp-networks/envs/production" output -raw hub_uri)
+export NCC_SPOKE_GROUP=$(terraform -chdir="../../../../gcp-networks/envs/production" output -raw ncc_spoke_group 2>/dev/null || echo "default")
+
+# 3. Retrieve Attestation KMS Key from Step 1.3 (if created)
+export ATTESTATION_KMS_KEY=$(terraform -chdir="../../../../gcp-projects/business_unit_1/production" output -raw attestation_kms_key 2>/dev/null || echo "")
 
 export DEFAULT_REGION="us-central1"
 
 echo "Deploying EAB to Service Project: ${SERVICE_PROJECT_ID}"
-echo "Connecting to NCC Hub: ${NCC_HUB_URI}"
+echo "Connecting to NCC Hub:          ${NCC_HUB_URI} (spoke group: ${NCC_SPOKE_GROUP})"
+echo "Attestation KMS Key:             ${ATTESTATION_KMS_KEY}"
 ```
 
 #### B.3. Configure `terraform.tfvars` with `ncc_config`
@@ -783,8 +794,8 @@ project_id  = "SERVICE_PROJECT_ID"
 region      = "us-central1"
 environment = "production"
 
-# Optional: Binary Authorization Attestation KMS Key (created in Foundation Step 1.3)
-# attestation_kms_key = "projects/KMS_PROJECT_ID/locations/us-central1/keyRings/kms-attestation-ring-production/cryptoKeys/attestation-key"
+# Binary Authorization Attestation KMS Key (created in Foundation Step 1.3)
+attestation_kms_key = "projects/PROJECT_ID/locations/us-central1/keyRings/kms-attestation-ring-production/cryptoKeys/attestation-key"
 
 # VPC-SC Governance: Managed exclusively by Foundation
 service_perimeter_name = null
@@ -793,7 +804,7 @@ service_perimeter_name = null
 ncc_config = {
   enable_ncc                  = true
   hub_uri                     = "projects/INTERCONNECT_PROJECT_ID/locations/global/hubs/HUB_NAME"
-  spoke_group                 = "default"
+  spoke_group                 = "SPOKE_GROUP" # e.g. "default" (mesh) or "edge" (STAR topology)
   spoke_name                  = "vpc-spoke-eab-cluster"
   spoke_description           = "NCC VPC Spoke for EAB GKE Cluster"
   spoke_exclude_export_ranges = []

@@ -531,7 +531,7 @@ Connect securely through Google Cloud Connect Gateway without needing a bastion 
 
 ```bash
 # Obtain Connect Gateway credentials
-gcloud container fleet memberships get-credentials ag-cluster-us-central1-development \
+gcloud container fleet memberships get-credentials <CLUSTER_NAME> \
   --project=<PROJECT_ID>
 
 # Interact with the cluster via kubectl
