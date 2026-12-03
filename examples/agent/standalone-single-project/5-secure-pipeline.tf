@@ -70,19 +70,18 @@ resource "google_project_iam_member" "cloudbuild_builder" {
 }
 
 resource "time_sleep" "wait_propagation" {
-  create_duration = "30s"
+  create_duration = "60s"
 
   depends_on = [
     google_project_iam_member.assign_permissions,
     google_project_iam_member.assign_network_permissions,
     google_project_iam_member.assign_permissions_service_agent,
-    google_project_iam_member.cloudbuild_builder,
   ]
 }
 
 module "cicd" {
   source   = "GoogleCloudPlatform/enterprise-application/google//modules/deployment-pipeline"
-  version  = "~> 0.7"
+  version  = "~> 0.8"
   for_each = var.cloudbuildv2_repository_config.repositories
 
   project_id                 = var.project_id
@@ -134,6 +133,7 @@ module "cicd" {
     google_access_context_manager_service_perimeter_dry_run_ingress_policy.private_workerpool_deployment,
     google_access_context_manager_service_perimeter_ingress_policy.private_workerpool_deployment,
     module.standalone_harness,
+    time_sleep.wait_propagation,
   ]
 }
 
