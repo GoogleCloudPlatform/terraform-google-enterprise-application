@@ -8,6 +8,19 @@ and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 This changelog is generated automatically based on [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
+## [0.9.0](https://github.com/GoogleCloudPlatform/terraform-google-enterprise-application/compare/v0.8.0...v0.9.0) (2026-12-04)
+
+
+### Features
+
+* adds instructions of deploy on top of foundation ([#812](https://github.com/GoogleCloudPlatform/terraform-google-enterprise-application/issues/812)) ([03e0842](https://github.com/GoogleCloudPlatform/terraform-google-enterprise-application/commit/03e08426813838fc5ce762a10ae8904662d05dcb))
+* **deps:** Update Terraform Google Provider to v8 ([#913](https://github.com/GoogleCloudPlatform/terraform-google-enterprise-application/issues/913)) ([c764622](https://github.com/GoogleCloudPlatform/terraform-google-enterprise-application/commit/c7646227b50312bbbd28895bd05cd329102f5d7f))
+
+
+### Bug Fixes
+
+* resolve sources of CI flakiness and IAM propagation issues ([#740](https://github.com/GoogleCloudPlatform/terraform-google-enterprise-application/issues/740)) ([9fcaaa6](https://github.com/GoogleCloudPlatform/terraform-google-enterprise-application/commit/9fcaaa69cb8acdc59ba7ebd721db7cef01ecec43))
+
 ## [0.8.0](https://github.com/GoogleCloudPlatform/terraform-google-enterprise-application/compare/v0.7.0...v0.8.0) (2026-11-17)
 
 
