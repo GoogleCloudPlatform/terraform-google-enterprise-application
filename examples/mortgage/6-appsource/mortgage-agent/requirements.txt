@@ -13,7 +13,7 @@
 # limitations under the License.
 
 google-adk[a2a,agent-identity,mcp]==2.14.1
-mcp>=1.24.0,<2
+mcp>=2.3,<3
 fastapi>=0.115.0
 uvicorn>=0.34.0
 pydantic>=2.12.0,<3
