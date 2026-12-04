@@ -10,8 +10,8 @@ require (
 	github.com/mitchellh/go-testing-interface v1.14.2-0.20210821155943-2d9075ca8770
 	github.com/otiai10/copy v1.14.1
 	github.com/stretchr/testify v1.12.1
-	github.com/tidwall/gjson v1.20.6
-	gitlab.com/gitlab-org/api/client-go/v3 v3.48.0
+	github.com/tidwall/gjson v1.20.7
+	gitlab.com/gitlab-org/api/client-go/v3 v3.57.0
 )
 
 require (
@@ -99,7 +99,6 @@ require (
 	github.com/jackc/pgx/v5 v5.9.2 // indirect
 	github.com/jackc/puddle/v2 v2.2.2 // indirect
 	github.com/jinzhu/copier v0.4.0 // indirect
-	github.com/josharian/intern v1.0.0 // indirect
 	github.com/json-iterator/go v1.1.12 // indirect
 	github.com/klauspost/compress v1.18.7 // indirect
 	github.com/mattn/go-shellwords v1.0.16 // indirect
