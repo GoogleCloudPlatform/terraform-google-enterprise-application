@@ -92,7 +92,7 @@ For more information about the Cymbal Shop application, please visit [microservi
 
 This example demonstrates the modifications necessary to deploy two separate applications in the cluster: `cymbal-bank` and `cymbal-shop`. `cymbal-bank` microservices are deployed across different namespaces to represent different teams, and each microservice has its own `admin` project hosting its CI/CD pipeline. `cymbal-shop` microservices are deployed into a single namespace, with all pipelines in a single `admin` project. See the 4-appfactory [terraform.tfvars](./examples/multitenant-applications/4-appfactory/terraform.tfvars) for more details.
 
-### [Mortgage Agent Example](./examples/mortgage/standalone-single-project/)
+### [Mortgage Agent Example](./examples/mortgage/)
 
 This example demonstrates deploying an AI Mortgage Assistant agent built with the Agent Development Kit (ADK) on GKE Autopilot. It showcases:
 - **Agent Identity (SPIFFE) & Agent Registry**: Cryptographic pod identity for AI workloads, integrated with Google Cloud IAM and Agent Platform without relying solely on static service accounts.
