@@ -1,5 +1,8 @@
 # High Throughput Compute Example
 
+> [!WARNING]
+> **Deprecated / Disabled**: This example is not compatible with the current repository and stage structure. It is currently disabled/deprecated and maintained for historical reference only.
+
 This example shows how to deploy the HTC example using the infrastructure created using [Enterprise Application blueprint](https://cloud.google.com/architecture/enterprise-application-blueprint).
 
 ## Overview

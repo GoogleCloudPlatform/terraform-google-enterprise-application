@@ -63,9 +63,10 @@ terraform-google-enterprise-application/
 │   ├── cymbal-shop/                # E-commerce microservices demo (multi-tenant & standalone single-project)
 │   ├── multitenant-applications/   # Multi-tenancy co-hosting Cymbal Bank & Cymbal Shop
 │   ├── agent/                      # GenAI / LLM agent with HPA and Gateway API
+│   ├── mortgage/                   # ADK Mortgage assistant agent with SPIFFE Agent Identity, MCP on Cloud Run, and Model Armor
 │   ├── llm-model/                  # Secure ML/LLM model serving pipeline
-│   ├── hpc/                        # HPC Monte Carlo and AI GPU training use cases
-│   ├── htc/                        # HTC batch scheduling with Kueue and Parallelstore
+│   ├── hpc/                        # [DEPRECATED] HPC Monte Carlo and AI GPU training use cases (incompatible with new structure)
+│   ├── htc/                        # [DEPRECATED] HTC batch scheduling with Kueue and Parallelstore (incompatible with new structure)
 │   └── cluster-multicluster-discovery/ # Multi-cluster service discovery across fleets
 ├── helpers/                        # Auxiliary developer and operator tools
 │   └── eab-deployer/               # Go CLI to automate and sequence multi-stage deployments

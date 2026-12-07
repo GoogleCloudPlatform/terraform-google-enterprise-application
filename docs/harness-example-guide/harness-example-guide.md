@@ -17,6 +17,7 @@ Single-project standalone examples provide complete, self-contained demonstratio
 | :--- | :--- | :--- |
 | **Default Example (Hello World)** | `examples/default-example/standalone-single-project` | Go microservice deployed across Cloud Deploy pipeline stages. |
 | **GenAI Agent** | `examples/agent/standalone-single-project` | Python GenAI LLM Agent integrated with Model Armor and HPA. |
+| **Mortgage Agent** | `examples/mortgage/standalone-single-project` | ADK AI Mortgage Assistant with SPIFFE Agent Identity, MCP servers on Cloud Run, and Model Armor. |
 | **LLM Model Serving** | `examples/llm-model/standalone-single-project` | vLLM GPU inference service with Prometheus metrics and autoscaling. |
 | **Cymbal Bank** | `examples/standalone_single_project` | Multi-tier banking microservices platform (Bank of Anthos). |
 | **Confidential Sandbox** | `examples/standalone_single_project_confidential_nodes` | Hardened GKE sandbox running on AMD SEV/SNP Confidential VMs. |
