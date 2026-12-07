@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>GoogleCloudPlatform/cloud-foundation-toolkit//infra/terraform/test-org/github/resources/renovate"]
+  "extends": ["github>GoogleCloudPlatform/cloud-foundation-toolkit//infra/terraform/test-org/github/resources/renovate"],
+  "ignorePaths": [
+    "examples/hpc/**",
+    "examples/htc/**",
+    "modules/htc-infra/**",
+    "modules/hpc-ai-training-infra/**",
+    "modules/hpc-monte-carlo-infra/**"
+  ]
 }
