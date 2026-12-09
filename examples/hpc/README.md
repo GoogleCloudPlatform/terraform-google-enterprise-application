@@ -1,5 +1,8 @@
 # HPC Examples
 
+> [!WARNING]
+> **Deprecated / Disabled**: This example is not compatible with the current repository and stage structure. It is currently disabled/deprecated and maintained for historical reference only.
+
 This example shows how to deploy a High-Performance Computing (HPC) environment for batch jobs using the infrastructure created by the [Enterprise Application blueprint](https://cloud.google.com/architecture/enterprise-application-blueprint). It demonstrates the utilization of `kueue` to manage multi-team batch jobs.
 
 The primary use case demonstrated is a Financial Analysis using Monte Carlo Simulations, adapted from [Google Cloud Platform's Risk and Research Blueprints](https://github.com/GoogleCloudPlatform/risk-and-research-blueprints/tree/main/examples/research/monte-carlo).
