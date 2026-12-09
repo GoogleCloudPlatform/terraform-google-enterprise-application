@@ -17,7 +17,7 @@ Single-project standalone examples provide complete, self-contained demonstratio
 | :--- | :--- | :--- |
 | **Default Example (Hello World)** | `examples/default-example/standalone-single-project` | Go microservice deployed across Cloud Deploy pipeline stages. |
 | **GenAI Agent** | `examples/agent/standalone-single-project` | Python GenAI LLM Agent integrated with Model Armor and HPA. |
-| **Mortgage Agent** | `examples/mortgage/standalone-single-project` | ADK AI Mortgage Assistant with SPIFFE Agent Identity, MCP servers on Cloud Run, and Model Armor. |
+| **Mortgage Agent** | `examples/mortgage/standalone-single-project` | ADK AI Mortgage Assistant with SPIFFE Agent Identity and MCP servers on Cloud Run. |
 | **LLM Model Serving** | `examples/llm-model/standalone-single-project` | vLLM GPU inference service with Prometheus metrics and autoscaling. |
 | **Cymbal Bank** | `examples/standalone_single_project` | Multi-tier banking microservices platform (Bank of Anthos). |
 | **Confidential Sandbox** | `examples/standalone_single_project_confidential_nodes` | Hardened GKE sandbox running on AMD SEV/SNP Confidential VMs. |
@@ -211,6 +211,9 @@ To store the harness Terraform state securely in the newly provisioned GCS bucke
 ## 4. Deploying Single-Project Examples
 
 You can deploy single-project examples using either the automated `eab-deployer` CLI helper or directly via Terraform.
+
+> [!NOTE]
+> The **Mortgage Agent** (`examples/mortgage/standalone-single-project`) includes post-Terraform configuration steps—such as building/updating backend MCP server images on Cloud Run and updating the `MCP_DISCOVERED_SERVERS_JSON` ConfigMap—that `eab-deployer` does not automate yet. For deploying the Mortgage Agent, please follow the dedicated instructions in [`examples/mortgage/standalone-single-project/README.md`](../../examples/mortgage/standalone-single-project/README.md) rather than `eab-deployer`.
 
 ### Method A: Automated Deployment with `eab-deployer` CLI (Recommended)
 

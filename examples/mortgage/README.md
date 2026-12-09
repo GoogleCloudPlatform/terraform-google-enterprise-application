@@ -1,6 +1,6 @@
 # Mortgage Agent Example
 
-This example demonstrates deploying an AI Mortgage Assistant agent built with the [Agent Development Kit (ADK)](https://github.com/GoogleCloudPlatform/cloud-networking-solutions/tree/main/demos/service-extensions-gke-gateway) on Google Kubernetes Engine (GKE) and the Enterprise Application Blueprint.
+This example demonstrates deploying an AI Mortgage Assistant agent built with the [Agent Development Kit (ADK)](https://google.github.io/adk-docs/) on Google Kubernetes Engine (GKE) and the Enterprise Application Blueprint (adapted from the [service-extensions-gke-gateway demo](https://github.com/GoogleCloudPlatform/cloud-networking-solutions/tree/main/demos/service-extensions-gke-gateway)).
 
 ## Architecture & Features
 
@@ -9,7 +9,6 @@ The Mortgage Agent showcases an enterprise-grade AI architecture combining GKE A
 * **ADK Mortgage Assistant Agent**: Containerized AI agent workload running on GKE Autopilot with OpenTelemetry instrumentation and Horizontal Pod Autoscaling (HPA).
 * **Agent Identity (SPIFFE) & Agent Registry**: Cryptographic pod identity for AI workloads, integrated with Google Cloud IAM and Agent Platform without relying solely on static service accounts.
 * **Model Context Protocol (MCP) Microservices**: Backend MCP tools (`legacy-dms`, `corporate-email`, `income-verification`) deployed as serverless container services on Cloud Run.
-* **Model Armor**: Security guardrail integration for screening prompts and responses against sensitive data leakage and jailbreak attempts.
 * **Secure Delivery Pipeline**: Automated CI/CD using Cloud Build private worker pools, Artifact Registry, Binary Authorization attestations, and Cloud Deploy pipelines inside VPC Service Controls (VPC-SC) perimeters.
 
 ## Directory Structure

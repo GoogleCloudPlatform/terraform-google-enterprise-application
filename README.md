@@ -36,7 +36,7 @@ The `examples/` directory contains end-to-end architectures demonstrating variou
 *   **[`examples/cymbal-shop`](/examples/cymbal-shop/)**: Deployment configurations for the web-based e-commerce Cymbal Shop reference application (including multi-tenant setup and [standalone single-project sandbox](/examples/cymbal-shop/standalone-single-project/)).
 *   **[`examples/multitenant-applications`](/examples/multitenant-applications/)**: Shows how to configure multi-tenant GKE clusters to safely co-host both Cymbal Bank and Cymbal Shop with strict team namespace and scope isolation.
 *   **[`examples/agent`](/examples/agent/)**: Deploys an LLM-based agent application utilizing the platform infrastructure.
-*   **[`examples/mortgage`](/examples/mortgage/)**: Deploys an AI Mortgage Assistant agent on GKE Autopilot with SPIFFE Agent Identity, Model Context Protocol (MCP) servers on Cloud Run, and Model Armor guardrails (including [standalone single-project sandbox](/examples/mortgage/standalone-single-project/)).
+*   **[`examples/mortgage`](/examples/mortgage/)**: Deploys an AI Mortgage Assistant agent on GKE Autopilot with SPIFFE Agent Identity and Model Context Protocol (MCP) servers on Cloud Run (deployed as a [standalone single-project sandbox](/examples/mortgage/standalone-single-project/)).
 *   **[`examples/llm-model`](/examples/llm-model/)**: Demonstrates secure machine learning and LLM model deployment pipelines.
 *   **[`examples/hpc`](/examples/hpc/)** *(Deprecated / Disabled)*: High-Performance Computing (HPC) setups showcasing financial Monte Carlo simulation and AI/TensorFlow training on GPUs. *(Note: Incompatible with the current blueprint structure)*.
 *   **[`examples/htc`](/examples/htc/)** *(Deprecated / Disabled)*: High-Throughput Computing (HTC) configurations utilizing GKE and Kueue to orchestrate batch and queue jobs. *(Note: Incompatible with the current blueprint structure)*.
@@ -58,13 +58,13 @@ This repository demonstrates how to set up the developer platform for one or mor
 
 Define app-specific resources, such as application CI/CD pipeline specifications and Kubernetes manifests, in the `5-appinfra` and `6-appsource` directories. The table below indicates where you can find the app-specific directories for the examples contained in this repository:
 
-| Application               | 5-appinfra directory                | 6-appsource directory                |
+| Application               | 5-appinfra / standalone directory   | 6-appsource directory                |
 |---------------------------|-------------------------------------|-------------------------------------|
 | Hello World               | [examples/default-example/5-appinfra](/examples/default-example/5-appinfra) | [examples/default-example/6-appsource](/examples/default-example/6-appsource) |
 | Cymbal Bank               | [examples/cymbal-bank/5-appinfra](/examples/cymbal-bank/5-appinfra)   | [examples/cymbal-bank/6-appsource](/examples/cymbal-bank/6-appsource)   |
 | Cymbal Shop               | [examples/cymbal-shop/5-appinfra](/examples/cymbal-shop/5-appinfra)   | [examples/cymbal-shop/6-appsource](/examples/cymbal-shop/6-appsource)   |
 | Cymbal Bank + Cymbal Shop | [examples/multitenant-applications/5-appinfra](/examples/multitenant-applications/5-appinfra) | [examples/multitenant-applications/6-appsource](/examples/multitenant-applications/6-appsource) |
-| Mortgage Agent            | [examples/mortgage/standalone-single-project](/examples/mortgage/standalone-single-project) | [examples/mortgage/6-appsource](/examples/mortgage/6-appsource) |
+| Mortgage Agent (standalone) | [examples/mortgage/standalone-single-project](/examples/mortgage/standalone-single-project) | [examples/mortgage/6-appsource](/examples/mortgage/6-appsource) |
 
 ### Hello World Example
 
@@ -97,7 +97,6 @@ This example demonstrates the modifications necessary to deploy two separate app
 This example demonstrates deploying an AI Mortgage Assistant agent built with the Agent Development Kit (ADK) on GKE Autopilot. It showcases:
 - **Agent Identity (SPIFFE) & Agent Registry**: Cryptographic pod identity for AI workloads, integrated with Google Cloud IAM and Agent Platform without relying solely on static service accounts.
 - **Model Context Protocol (MCP)**: Backend MCP servers (`legacy-dms`, `corporate-email`, `income-verification`) running on Cloud Run.
-- **Model Armor**: Guardrails for prompt and response screening.
 - **Secure Delivery**: CI/CD pipelines via Cloud Build and Cloud Deploy inside VPC Service Controls (VPC-SC) perimeters.
 
 For deployment instructions, refer to [`examples/mortgage/standalone-single-project`](/examples/mortgage/standalone-single-project/).
